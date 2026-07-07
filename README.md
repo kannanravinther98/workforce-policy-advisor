@@ -15,23 +15,7 @@ Answers are grounded in a small corpus of fictional workforce policies (leave, p
 | LLM | OpenAI `gpt-4o-mini` **or** local Ollama |
 | UI | Streamlit |
 
-## 9:00 – 11:00 runbook
 
-Use this schedule for your portfolio sprint.
-
-| Time | Task | Command / action |
-|------|------|------------------|
-| **9:00** | Setup | `cd workforce-policy-advisor && python3.11 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt` |
-| **9:10** | Configure LLM | `cp .env.example .env` → add `OPENAI_API_KEY` (uses OpenAI embeddings + chat; no HuggingFace download) **or** use Ollama + local embeddings |
-| **9:15** | Smoke test | `python evaluate.py` (first run downloads embedding model ~90MB) |
-| **9:30** | Read policies | Skim `data/*.md` — know what answers to expect |
-| **9:40** | Launch UI | `streamlit run app.py` → open browser |
-| **9:50** | Demo pass | Ask the 5 sidebar sample questions; check citations |
-| **10:10** | Customize | Edit one policy file → sidebar **Rebuild FAISS index** → re-ask |
-| **10:25** | Record demo | Screenshot chat + sources panel; optional 90-sec screen recording |
-| **10:40** | GitHub | `git init`, push public repo, paste README link on resume |
-| **10:50** | Interview prep | Practice 2-min pitch (see below) |
-| **11:00** | Done | |
 
 ## Quick start (Windows)
 
@@ -195,9 +179,7 @@ For a real Accenture client engagement, the next steps would be:
 - Source citations shown in UI expander
 - Queries logged to `queries.jsonl` for audit demo
 
-## 2-minute interview pitch
 
-> "I built a Workforce Policy Advisor — a RAG prototype for HR and people transformation use cases. Employees ask natural-language questions about leave, performance, I&D, and remote work policies. The system retrieves relevant policy chunks with FAISS and Hugging Face embeddings, then generates grounded answers with LangChain and GPT-4o-mini, always citing the source document. I documented the Azure production path including AI Search, Entra ID, and monitoring. This mirrors how I'd approach a T&O client engagement: start with a focused MVP, validate with real policy questions, then harden for enterprise governance."
 
 ## Project layout
 
@@ -216,6 +198,4 @@ workforce-policy-advisor/
 └── README.md
 ```
 
-## Resume bullet (copy-paste)
 
-> Built a **Workforce Policy Advisor** RAG prototype (Python, **LangChain**, **FAISS**, Hugging Face embeddings, Streamlit) delivering source-grounded HR policy Q&A for people transformation use cases; documented **Azure production** path (OpenAI, AI Search, Entra ID, monitoring).
